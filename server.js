@@ -6,7 +6,7 @@
 //   GET  /api/registros/:id                 -> status e carteira
 //   POST /api/payment-notified/:id          -> usuário notifica que pagou
 //   POST /api/payment-check/:id             -> verifica status da confirmação
-//   GET  /s3cr3t-4dm1n-p4n3l/login          -> tela de login do admin
+//   GET  /admin/login          -> tela de login do admin
 //   POST /api/admin/auth                    -> autenticar admin
 //   GET  /api/admin/registros               -> listar todos os registros (requer auth)
 //   GET  /api/admin/pending                 -> listar pagamentos pendentes (requer auth)
@@ -26,7 +26,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // Armazenar sessões de admin em memória (em produção usar session store)
 const adminSessions = new Map();
 const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "test123";
+const ADMIN_PASSWORD = "12345";
 
 // Middleware para verificar autenticação do admin
 function checkAdminAuth(req, res, next) {
@@ -46,9 +46,9 @@ app.get("/", (req, res) => {
 });
 
 // ============================================
-// GET /s3cr3t-4dm1n-p4n3l/login (rota secreta)
+// GET /admin/login (rota secreta)
 // ============================================
-app.get("/s3cr3t-4dm1n-p4n3l/", (req, res) => {
+app.get("/admin/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
@@ -336,7 +336,7 @@ initDb()
     app.listen(PORT, () => {
       console.log(`✅ API rodando em http://localhost:${PORT}`);
       console.log(`📺 Tela de pagamento em http://localhost:${PORT}`);
-      console.log(`🔐 Painel admin em http://localhost:${PORT}/s3cr3t-4dm1n-p4n3l/login`);
+      console.log(`🔐 Painel admin em http://localhost:${PORT}/admin/login`);
       console.log(`\n📋 CREDENCIAIS DE TESTE:`);
       console.log(`   Usuário: ${ADMIN_USERNAME}`);
       console.log(`   Senha: ${ADMIN_PASSWORD}`);
